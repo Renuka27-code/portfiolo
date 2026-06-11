@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renuka Duvvuru</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:#0a0a0f;color:#e8e6ff;min-height:100vh;overflow-x:hidden}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:2rem 2rem 5rem}
+
+/* HERO */
+.hero{padding:4rem 0 3rem;border-bottom:1px solid rgba(160,140,255,0.12);position:relative}
+.hero-dot{position:absolute;right:0;top:0;width:320px;height:320px;background:radial-gradient(circle,rgba(100,80,255,0.18) 0%,transparent 70%);pointer-events:none}
+.hero-tag{font-family:'DM Mono',monospace;font-size:11px;color:#7c6fff;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.2rem}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,6vw,4.8rem);line-height:1.05;color:#fff;margin-bottom:.8rem}
+.hero-name em{font-style:italic;color:#a093ff}
+.hero-role{font-size:1.05rem;color:#8b87b0;font-weight:300;margin-bottom:2rem;max-width:540px;line-height:1.8}
+.hero-links{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:50px;border:1px solid rgba(160,140,255,0.22);font-size:12px;font-family:'DM Mono',monospace;color:#a093ff;text-decoration:none;transition:all .2s}
+.pill:hover{background:rgba(124,111,255,0.12);border-color:rgba(160,140,255,0.5)}
+.pill svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* SECTION */
+.section{padding:2.5rem 0}
+.sec-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#7c6fff;margin-bottom:1.2rem}
+
+/* STATS */
+.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:600px){.about-grid{grid-template-columns:1fr 1fr}}
+.stat-card{background:rgba(255,255,255,0.03);border:1px solid rgba(160,140,255,0.1);border-radius:12px;padding:1.2rem 1.4rem}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2.2rem;color:#c4bbff;margin-bottom:.2rem}
+.stat-desc{font-size:11px;color:#5e5a7a;font-family:'DM Mono',monospace;line-height:1.5}
+
+/* SKILLS */
+.skills-wrap{display:flex;flex-direction:column;gap:1rem}
+.skill-row{display:flex;flex-direction:column;gap:.4rem}
+.skill-top{display:flex;justify-content:space-between;align-items:center}
+.skill-name{font-size:13px;color:#c4bbff}
+.skill-pct{font-size:11px;font-family:'DM Mono',monospace;color:#7c6fff}
+.skill-bar{height:3px;background:rgba(160,140,255,0.1);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#5540e8,#a78bfa);width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.skills-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.2rem}
+.tag{padding:5px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(160,140,255,0.15);border-radius:50px;font-size:11px;color:#9088c0;font-family:'DM Mono',monospace}
+
+/* EXPERIENCE */
+.exp-card{background:rgba(255,255,255,0.025);border:1px solid rgba(160,140,255,0.1);border-radius:12px;padding:1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#5540e8,#a78bfa)}
+.exp-role{font-size:1rem;color:#e8e6ff;font-weight:500;margin-bottom:.2rem}
+.exp-company{font-size:13px;color:#7c6fff;margin-bottom:.3rem;font-family:'DM Mono',monospace}
+.exp-date{font-size:11px;color:#5e5a7a;font-family:'DM Mono',monospace;margin-bottom:.7rem}
+.exp-desc{font-size:13px;color:#6e6a8a;line-height:1.7}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.proj-grid{grid-template-columns:1fr}}
+.proj-card{background:rgba(255,255,255,0.025);border:1px solid rgba(160,140,255,0.1);border-radius:12px;padding:1.5rem;transition:all .25s}
+.proj-card:hover{background:rgba(255,255,255,0.05);border-color:rgba(160,140,255,0.3);transform:translateY(-3px)}
+.proj-icon{width:38px;height:38px;background:rgba(124,111,255,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:18px}
+.proj-title{font-size:.95rem;color:#e8e6ff;font-weight:500;margin-bottom:.5rem}
+.proj-desc{font-size:12.5px;color:#6e6a8a;line-height:1.65;margin-bottom:.9rem}
+.proj-techs{display:flex;flex-wrap:wrap;gap:5px}
+.proj-tech{font-size:10px;font-family:'DM Mono',monospace;color:#7c6fff;background:rgba(124,111,255,0.1);padding:3px 9px;border-radius:4px}
+
+/* EDUCATION */
+.edu-card{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.4rem;background:rgba(255,255,255,0.025);border:1px solid rgba(160,140,255,0.1);border-radius:10px;margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem}
+.edu-left .deg{font-size:.9rem;color:#e8e6ff;font-weight:500}
+.edu-left .inst{font-size:12px;color:#6e6a8a;margin-top:.3rem}
+.edu-right{text-align:right}
+.edu-right .cgpa{font-family:'DM Serif Display',serif;font-size:1.6rem;color:#a093ff}
+.edu-right .year{font-size:11px;color:#5e5a7a;font-family:'DM Mono',monospace}
+
+/* ACHIEVEMENTS */
+.ach-list{display:flex;flex-direction:column;gap:.8rem}
+.ach-item{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 1.3rem;background:rgba(255,255,255,0.025);border:1px solid rgba(160,140,255,0.1);border-radius:10px}
+.ach-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.ach-title{font-size:.88rem;color:#c4bbff;font-weight:500;margin-bottom:.25rem}
+.ach-sub{font-size:12px;color:#5e5a7a;line-height:1.6}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(160,140,255,0.1);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+.footer-left{font-family:'DM Mono',monospace;font-size:11px;color:#5e5a7a}
+.footer-right{display:flex;gap:10px;flex-wrap:wrap}
+.contact-chip{padding:7px 14px;background:rgba(124,111,255,0.1);border:1px solid rgba(160,140,255,0.2);border-radius:50px;font-size:11px;font-family:'DM Mono',monospace;color:#a093ff}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;animation:fadeUp .7s ease forwards}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dot"></div>
+  <p class="hero-tag fade-in" style="animation-delay:.1s">IT Professional · AI & Data Science</p>
+  <h1 class="hero-name fade-in" style="animation-delay:.2s">Renuka<br><em>Duvvuru</em></h1>
+  <p class="hero-role fade-in" style="animation-delay:.3s">Data Analytics & AI professional skilled in turning complex datasets into clear, actionable intelligence. Builder of predictive models, interactive dashboards, and AI-powered applications. Open to Data Analyst, BI, and AI/ML roles.</p>
+  <div class="hero-links fade-in" style="animation-delay:.4s">
+    <a class="pill" href="mailto:duvvururenuka321@gmail.com">
+      <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+      duvvururenuka321@gmail.com
+    </a>
+    <a class="pill" href="https://github.com/Renuka27-code" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      github.com/Renuka27-code
+    </a>
+    <a class="pill" href="https://www.linkedin.com/in/renukaduvvuru" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      linkedin.com/in/renukaduvvuru
+    </a>
+    <span class="pill">📍 Bengaluru, India</span>
+    <span class="pill">📞 +91 74160 56886</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section fade-in" style="animation-delay:.5s">
+  <p class="sec-label">at a glance</p>
+  <div class="about-grid">
+    <div class="stat-card"><div class="stat-num">8.5</div><div class="stat-desc">CGPA · B.Tech CSE (AI & DS)</div></div>
+    <div class="stat-card"><div class="stat-num">3+</div><div class="stat-desc">industry projects delivered</div></div>
+    <div class="stat-card"><div class="stat-num">1×</div><div class="stat-desc">hackathon winner · MBU 2024</div></div>
+    <div class="stat-card"><div class="stat-num">2026</div><div class="stat-desc">graduating · actively hiring-ready</div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section fade-in" style="animation-delay:.55s">
+  <p class="sec-label">technical skills</p>
+  <div class="skills-wrap">
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Python</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-w="88"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">SQL & MySQL</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-w="82"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Power BI & DAX</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-w="85"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Machine Learning (Scikit-learn)</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-w="78"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Flask & REST APIs</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-w="75"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">MS Excel (Advanced)</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-w="80"></div></div></div>
+  </div>
+  <div class="skills-tags">
+    <span class="tag">Git / GitHub</span>
+    <span class="tag">VS Code</span>
+    <span class="tag">Decision Trees</span>
+    <span class="tag">Feature Engineering</span>
+    <span class="tag">Data Visualization</span>
+    <span class="tag">Predictive Modelling</span>
+    <span class="tag">Cursor</span>
+    <span class="tag">MS Office</span>
+    <span class="tag">Analytical Thinking</span>
+    <span class="tag">Stakeholder Reporting</span>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section fade-in" style="animation-delay:.6s">
+  <p class="sec-label">work experience</p>
+  <div class="exp-card">
+    <div class="exp-role">Python Developer Intern</div>
+    <div class="exp-company">ALGONEX IT Solutions · Bengaluru</div>
+    <div class="exp-date">Jun 2025 – Aug 2025</div>
+    <div class="exp-desc">Hands-on experience with Flask, SQL databases, backend debugging, and automation workflows. Contributed to backend systems and internal tooling under real-world engineering conditions.</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section fade-in" style="animation-delay:.65s">
+  <p class="sec-label">projects</p>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-icon">✈️</div>
+      <div class="proj-title">Airline Recommendation System</div>
+      <div class="proj-desc">Explainable AI web app using a Decision Tree Classifier to recommend domestic airlines based on user inputs (budget, class, route, seat type). Full-stack with Flask REST API, MySQL feedback module, and a responsive frontend.</div>
+      <div class="proj-techs">
+        <span class="proj-tech">Python</span><span class="proj-tech">Flask</span><span class="proj-tech">Scikit-learn</span><span class="proj-tech">MySQL</span><span class="proj-tech">XAI</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">👥</div>
+      <div class="proj-title">HR Analytics Dashboard</div>
+      <div class="proj-desc">Interactive Power BI dashboard analyzing employee attrition, workforce demographics, and performance metrics across departments. 10+ DAX measures for KPIs including attrition rate, headcount trends, and performance scores.</div>
+      <div class="proj-techs">
+        <span class="proj-tech">Power BI</span><span class="proj-tech">DAX</span><span class="proj-tech">HR Analytics</span><span class="proj-tech">KPIs</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">🚗</div>
+      <div class="proj-title">Uber Operations Dashboard</div>
+      <div class="proj-desc">Real-time Power BI dashboard visualizing trip volumes, revenue trends, driver availability, and peak-hour demand patterns with interactive slicers and drill-throughs for operational decision-making.</div>
+      <div class="proj-techs">
+        <span class="proj-tech">Power BI</span><span class="proj-tech">Operations BI</span><span class="proj-tech">Forecasting</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon">🏥</div>
+      <div class="proj-title">ABHA Healthcare App</div>
+      <div class="proj-desc">Hackathon-winning ABHA-based healthcare application recognized for innovation and technical execution at MBU Mohan Mantra Hackathon 2024.</div>
+      <div class="proj-techs">
+        <span class="proj-tech">Healthcare Tech</span><span class="proj-tech">ABHA API</span><span class="proj-tech">🏆 Winner</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section fade-in" style="animation-delay:.7s">
+  <p class="sec-label">education</p>
+  <div class="edu-card">
+    <div class="edu-left">
+      <div class="deg">B.Tech – Computer Science & Engineering (AI & Data Science)</div>
+      <div class="inst">NBKR Institute of Science and Technology</div>
+    </div>
+    <div class="edu-right">
+      <div class="cgpa">8.5</div>
+      <div class="year">2022 – 2026</div>
+    </div>
+  </div>
+  <div class="edu-card">
+    <div class="edu-left">
+      <div class="deg">Intermediate – MPC</div>
+      <div class="inst">Srinivasa Junior College</div>
+    </div>
+    <div class="edu-right">
+      <div class="cgpa">8.6</div>
+      <div class="year">2020 – 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section fade-in" style="animation-delay:.75s">
+  <p class="sec-label">certifications & achievements</p>
+  <div class="ach-list">
+    <div class="ach-item">
+      <div class="ach-icon">🏆</div>
+      <div>
+        <div class="ach-title">Winner – MBU Mohan Mantra Hackathon</div>
+        <div class="ach-sub">Oct 2024 · Developed an ABHA-based healthcare application recognized for innovation and technical execution</div>
+      </div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-icon">📋</div>
+      <div>
+        <div class="ach-title">ALGONEX 3-Day Career Development Workshop</div>
+        <div class="ach-sub">Jun 2025 · Completed intensive training in resume strategy, LinkedIn optimization, and professional development</div>
+      </div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-icon">☁️</div>
+      <div>
+        <div class="ach-title">Microsoft DevRel Meetup Attendee</div>
+        <div class="ach-sub">Engaged with Microsoft Developer Relations experts on cloud and developer tools ecosystem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer fade-in" style="animation-delay:.8s">
+  <div class="footer-left">renuka duvvuru · bengaluru, india · open to opportunities</div>
+  <div class="footer-right">
+    <span class="contact-chip">+91 74160 56886</span>
+    <span class="contact-chip">Data Analyst · BI · AI/ML</span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.querySelectorAll('.skill-fill').forEach(function(el) {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 500);
+});
+</script>
+</body>
+</html>
